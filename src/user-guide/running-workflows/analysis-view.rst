@@ -17,7 +17,7 @@ for your tasks.
 
 The data shown in the Analysis View is read from the
 :ref:`workflow database <Workflow Run Databases>`, so statistics are available
-for jobs from previous runs of the workflow, as well as the current run.
+even if the workflow is stopped.
 
 
 Metrics
@@ -26,16 +26,17 @@ Metrics
 Use the drop-down menu at the top of the view to choose which metric to
 display:
 
-Total times
-   The time from job submission to job completion (queue time + run time).
+Queue times
+   The time from job submission to job start (i.e. time spent waiting in the
+   job runner's queue).
 
 Run times
    The time from job start to job completion (i.e. the wall-clock time spent
    running the job).
 
-Queue times
-   The time from job submission to job start (i.e. time spent waiting in the
-   job runner's queue).
+Total times
+   The time from job submission to job completion (queue time + run time).
+
 
 Max RSS
    The maximum amount of physical memory used by the job.
@@ -61,7 +62,7 @@ Max RSS
 physical memory (RAM). It does not include memory which has been swapped out
 to disk, or memory which has been reserved (allocated) but never used.
 
-**Max RSS** (maximum Resident Set Size, see :term:`max RSS`) is the highest
+**Max RSS** is the maximum
 RSS value recorded over the lifetime of a :term:`job`, i.e. the largest
 amount of physical memory used by the job at any one time.
 
@@ -157,7 +158,7 @@ is not backed by a file, i.e. memory a program obtains for its own data.
   reuse).
 * The memory of the Cylc job profiler itself and of the job script's shell,
   since these run within the job's cgroup. This is usually small compared
-  with the job itself, but may be significant for jobs which use very little
+  with the job itself, unless the job uses very little
   memory.
 
 **Not included** in Max RSS:
@@ -193,8 +194,8 @@ is not backed by a file, i.e. memory a program obtains for its own data.
 
 .. note::
 
-   Because of the above, Max RSS as reported by Cylc may differ from the
-   "maximum resident set size" reported by other tools:
+   Because of the above, Max RSS as reported by Cylc may differ from that
+   reported by other tools:
 
    * Tools such as ``ps``, ``top`` and ``/usr/bin/time`` (and the
      ``ru_maxrss`` value from ``getrusage``) report the RSS of a *single*
@@ -265,7 +266,7 @@ requested gives an indication of how efficiently a job uses the cores it
 has been allocated.
 
 When the CPU time metric is selected, the **Total CPU Time** consumed by all
-jobs shown in the view is displayed at the top of the view.
+profiled jobs shown in the view is displayed at the top of the view.
 
 
 Displays
@@ -315,10 +316,7 @@ only available with cgroups v2).
 
 The profiler is configured per :term:`platform` in the
 :cylc:conf:`global.cylc[platforms][<platform name>][profiler]` section, see
-:ref:`ProfilingConfigurations` for details. It is active by default; to
-turn it off for a platform, set
-:cylc:conf:`global.cylc[platforms][<platform name>][profiler]activate`
-to ``False``.
+:ref:`ProfilingConfigurations` for details.
 
 .. note::
 
