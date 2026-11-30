@@ -26,16 +26,17 @@ Metrics
 Use the drop-down menu at the top of the view to choose which metric to
 display:
 
-Total times
-   The time from job submission to job completion (queue time + run time).
+Queue times
+   The time from job submission to job start (i.e. time spent waiting in the
+   job runner's queue).
 
 Run times
    The time from job start to job completion (i.e. the wall-clock time spent
    running the job).
 
-Queue times
-   The time from job submission to job start (i.e. time spent waiting in the
-   job runner's queue).
+Total times
+   The time from job submission to job completion (queue time + run time).
+
 
 Max RSS
    The maximum amount of physical memory used by the job.
