@@ -51,11 +51,6 @@ on:
         type: boolean
         default: false
         required: false
-      skip_conda_environment_check:
-        description: "Skip creation of conda environments"
-        type: boolean
-        default: false
-        required: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -101,13 +96,6 @@ jobs:
       - name: mamba list
         if: always()
         run: micromamba list
-
-      - name: create conda envs
-        uses: ./docs/.github/actions/create-conda-envs
-        if: ${{ ! inputs.skip_conda_environment_check }}
-        with:
-          python_version: '3.x'
-          working_directory: ./docs
 
       - name: checkout gh-pages
         uses: actions/checkout@v7
