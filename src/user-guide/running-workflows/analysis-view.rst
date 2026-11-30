@@ -69,7 +69,7 @@ amount of physical memory used by the job at any one time.
 
    Max RSS is a *per-job* value. The statistics shown in the Analysis View
    (minimum, quartiles, mean and maximum) are calculated across the Max RSS
-   values of all of a task's jobs. For example, the "Min Max RSS" of a task is
+   values of all of a task's jobs. For example, the "Min" value is
    the smallest Max RSS recorded by any of its jobs.
 
 In Cylc, Max RSS is measured by the
