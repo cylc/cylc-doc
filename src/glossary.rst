@@ -1130,6 +1130,30 @@ Glossary
 
          * :ref:`Install Targets`
 
+   max RSS
+      Max RSS (maximum Resident Set Size) is the largest amount of physical
+      memory (RAM) used by a :term:`job` at any one time during its run.
+
+      RSS (Resident Set Size) is the portion of a job's memory which is held
+      in RAM; it excludes memory which has been swapped out to disk and
+      memory which has been allocated but not used.
+
+      Cylc measures max RSS using the
+      :ref:`Cylc job profiler <user-guide.analysis-view.profiler>`.
+
+      Max RSS can be used as a guide when reducing the amount of memory
+      requested for a job, without accidentally causing it to be killed for
+      running out of memory (leave some headroom for brief spikes).
+
+      Max RSS is displayed in the Analysis View of the Cylc GUI.
+
+      .. seealso::
+
+         * :cylc:conf:`global.cylc[platforms][<platform name>][profiler]`
+         * :ref:`Cylc job profiler <user-guide.analysis-view.profiler>`
+         * :ref:`user-guide.analysis-view`
+         * :ref:`user-guide.analysis-view.max-rss.source`
+
    reinstall
    reinstallation
       The ``cylc reinstall`` command reinstalls workflow :term:`source files
