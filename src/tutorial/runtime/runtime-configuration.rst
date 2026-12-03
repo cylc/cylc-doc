@@ -158,7 +158,7 @@ Jobs can fail for several reasons:
    by setting ``submission retry delays`` and/or ``execution retry delays``
    to a list of :term:`ISO8601 durations <ISO8601 duration>`.
    For example, setting ``execution retry delays = PT10M``
-   will cause the job to retry every 10 minutes on execution failure.
+   will cause the job to retry once after 10 minutes on execution failure.
 
    Use a multiplier to limit the number of retries:
 
