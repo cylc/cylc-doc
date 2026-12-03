@@ -61,6 +61,7 @@ requests_).
  - Samuel Denton
  - Mike Taves
  - Scott Owen James
+ - Christopher Bennett
 <!-- end-shortlog -->
 
 (All contributors are identifiable with email addresses in the git version
