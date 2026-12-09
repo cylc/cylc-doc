@@ -189,6 +189,43 @@ For more information, see the Rose documentation for the
    `rose-suite.conf`_ support.
 
 
+View Long Log Files In The GUI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. versionadded:: cylc-uiserver 1.11.0
+
+**Long log files can now be viewed in the GUI.**
+
+Previously, the GUI log view only showed the first 5000 lines of a file, so
+the rest of a long log file, including its latest output, could not be viewed
+in the GUI.
+
+The log view now opens at the *end* of the file and follows it as new lines
+are written, so you can see the latest output however long the file is. If the
+file is longer than the line limit, a button at the top of the log lets you
+load the start of the file instead (matching the old behaviour), and a button at
+the bottom then lets you switch back to the end.
+
+The line limit, previously fixed at 5000, can now be changed with the
+"Maximum log lines" option on the GUI settings page. Larger values may impact
+performance.
+
+.. TODO: pick a set of screenshots
+
+The same mode is available on the command line with ``cylc cat-log -m te``
+(use ``--tail-lines`` to set the number of lines).
+
+.. note::
+
+   Sites that configure
+   :cylc:conf:`global.cylc[platforms][<platform name>]out tailer` or
+   :cylc:conf:`global.cylc[platforms][<platform name>]err tailer` commands
+   (e.g. ``qcat`` for PBS) should add the new ``%(lines)s`` substitution to
+   support this mode for running jobs, e.g.
+   ``qcat -f -o %(job_id)s -n %(lines)s``. As with ``tail -n``, the command
+   must accept either a number of lines or ``+1`` (the start of the file).
+
+
 Cylc 8.6
 --------
 
