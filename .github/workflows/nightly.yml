@@ -44,7 +44,7 @@ jobs:
 
     steps:
       - id: set-meta-releases
-        uses: cylc/release-actions/set-meta-releases@v1
+        uses: cylc/release-actions/set-meta-releases@v2
 
   deploy:
     needs: set-meta-releases
@@ -76,7 +76,7 @@ jobs:
 
       - name: install libs to document
         id: install-libs
-        uses: cylc/release-actions/install-cylc-components@v1
+        uses: cylc/release-actions/install-cylc-components@v2
         with:
           meta_release: ${{ matrix.meta_release }}
           cylc_flow: true
@@ -110,7 +110,7 @@ jobs:
           ln -s "$PAGE" doc
 
       - name: configure git
-        uses: cylc/release-actions/configure-git@v1
+        uses: cylc/release-actions/configure-git@v2
 
       - name: remove previous nightly build
         id: remove-prev-build
