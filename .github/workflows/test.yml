@@ -56,7 +56,7 @@ jobs:
           apt: ${{ matrix.type == 'build' }}
 
       - name: install libs
-        uses: cylc/release-actions/install-cylc-components@v1
+        uses: cylc/release-actions/install-cylc-components@v2
         with:
           cylc_flow: true
           cylc_flow_opts: 'main_loop-log_data_store,main_loop-log_db,main_loop-log_main_loop,main_loop-log_memory'
