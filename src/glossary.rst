@@ -1127,8 +1127,6 @@ Glossary
 
          * :cylc:conf:`global.cylc[platforms][<platform name>][profiler]`
          * :ref:`Cylc job profiler <user-guide.analysis-view.profiler>`
-         * :ref:`user-guide.analysis-view`
-         * :ref:`user-guide.analysis-view.max-rss.source`
 
    reinstall
    reinstallation
