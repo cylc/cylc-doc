@@ -22,7 +22,7 @@ Cylc 8.7
 Max RSS and CPU Time in the Analysis View
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. versionchanged:: cylc-flow 8.7.0, cylc-uiserver 1.12.0
+.. versionadded:: cylc-uiserver 1.12.0
 
 Cylc now includes a job profiler which records the memory and CPU usage of
 jobs on platforms where jobs run in their own cgroup (e.g. Slurm or PBS
