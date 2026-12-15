@@ -80,9 +80,9 @@ In Cylc, Max RSS is measured by the
   `control group (cgroup) <https://docs.kernel.org/admin-guide/cgroup-v2.html>`_,
   i.e. the job script and any child processes it starts, not just a single
   process.
-* It counts only *anonymous* memory (see
-  :ref:`below <user-guide.analysis-view.max-rss.source>` for exactly what
-  this does and does not include).
+* It counts only *anonymous* memory. See
+  `the Linux kernel docs <https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory>`__
+  for what this includes.
 * The value is *sampled* at the profiler's
   :cylc:conf:`polling interval
   <global.cylc[platforms][<platform name>][profiler]polling interval>`
