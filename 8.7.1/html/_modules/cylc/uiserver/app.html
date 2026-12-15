@@ -121,18 +121,32 @@
 
 <span class="sd">* ``cylc/uiserver/jupyter_config.py`` (pre-packaged default)</span>
 <span class="sd">* ``/etc/cylc/uiserver/jupyter_config.py``</span>
+<span class="sd">* ``/etc/cylc/uiserver/jupyter_cylc_config.py``</span>
 <span class="sd">* ``/etc/cylc/uiserver/0/jupyter_config.py``</span>
+<span class="sd">* ``/etc/cylc/uiserver/0/jupyter_cylc_config.py``</span>
 <span class="sd">* ``/etc/cylc/uiserver/0.6/jupyter_config.py``</span>
+<span class="sd">* ``/etc/cylc/uiserver/0.6/jupyter_cylc_config.py``</span>
 <span class="sd">* ``/etc/cylc/uiserver/0.6.0/jupyter_config.py``</span>
+<span class="sd">* ``/etc/cylc/uiserver/0.6.0/jupyter_cylc_config.py``</span>
 <span class="sd">* ``~/.cylc/uiserver/jupyter_config.py``</span>
+<span class="sd">* ``~/.cylc/uiserver/jupyter_cylc_config.py``</span>
 <span class="sd">* ``~/.cylc/uiserver/0/jupyter_config.py``</span>
+<span class="sd">* ``~/.cylc/uiserver/0/jupyter_cylc_config.py``</span>
 <span class="sd">* ``~/.cylc/uiserver/0.6/jupyter_config.py``</span>
+<span class="sd">* ``~/.cylc/uiserver/0.6/jupyter_cylc_config.py``</span>
 <span class="sd">* ``~/.cylc/uiserver/0.6.0/jupyter_config.py``</span>
+<span class="sd">* ``~/.cylc/uiserver/0.6.0/jupyter_cylc_config.py``</span>
 
+<span class="sd">.. note::</span>
+
+<span class="sd">   ``jupyter_config.py`` may be loaded by other Jupyter components, e.g.</span>
+<span class="sd">   Jupyter Hub, whereas ``jupyter_cylc_config.py`` is loaded only by the</span>
+<span class="sd">   Cylc UI Server itself.</span>
 
 <span class="sd">An example configuration might look like this:</span>
 
 <span class="sd">.. code-block:: python</span>
+<span class="sd">   :caption: ~/.cylc/uiserver/jupyter_config.py</span>
 
 <span class="sd">   # scan for workflows every 10 seconds</span>
 <span class="sd">   c.CylcUIServer.scan_interval = 10</span>
@@ -140,10 +154,8 @@
 <span class="sd">The Cylc UI Server is a `Jupyter Server`_ extension. For generic configuration</span>
 <span class="sd">options see the Jupyter Servers documentation:</span>
 <span class="sd">:external+jupyter_server:ref:`other-full-config`.</span>
-<span class="sd">Cylc specific configurations are documented here.</span>
 
-<span class="sd">.. note::</span>
-
+<span class="sd">Cylc specific configurations are documented here:</span>
 <span class="sd">   ``c.CylcUIServer.site_authorization`` should be defined in</span>
 <span class="sd">   ``/etc/cylc/uiserver/jupyter_config.py``, or, alternatively, via</span>
 <span class="sd">   the environment variable ``CYLC_SITE_CONF_PATH``.</span>
@@ -341,6 +353,11 @@
 <span class="s1">                   },</span>
 <span class="s1">               }</span>
 
+<span class="s1">            .. note::</span>
+
+<span class="s1">               ``c.CylcUIServer.site_authorization`` should be defined in the</span>
+<span class="s1">               site configuration (e.g</span>
+<span class="s1">               ``/etc/cylc/uiserver/jupyter_config.py``)</span>
 <span class="s1">        '''</span><span class="p">)</span>
 
     <span class="n">user_authorization</span> <span class="o">=</span> <span class="n">Dict</span><span class="p">(</span>
@@ -582,7 +599,9 @@
                 <span class="p">[</span>
                     <span class="n">SITE_CONF_ROOT</span><span class="p">,</span>  <span class="c1"># site configuration</span>
                     <span class="n">USER_CONF_ROOT</span><span class="p">,</span>  <span class="c1"># user configuration</span>
-                <span class="p">],</span> <span class="n">filename</span><span class="o">=</span><span class="kc">False</span>
+                <span class="p">],</span>
+                <span class="s1">'cylc'</span><span class="p">,</span>
+                <span class="n">directory_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="c1"># Next include currently needed for directory making</span>
             <span class="n">ret</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">uis_pkg</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span><span class="p">))</span>  <span class="c1"># packaged config</span>
@@ -780,7 +799,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 

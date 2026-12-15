@@ -136,29 +136,45 @@ at the bottom) would be:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cylc/uiserver/jupyter_config.py</span></code> (pre-packaged default)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0.6/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0.6/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0.6.0/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/0.6.0/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0.6/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0.6/jupyter_cylc_config.py</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0.6.0/jupyter_config.py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">~/.cylc/uiserver/0.6.0/jupyter_cylc_config.py</span></code></p></li>
 </ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">jupyter_config.py</span></code> may be loaded by other Jupyter components, e.g.
+Jupyter Hub, whereas <code class="docutils literal notranslate"><span class="pre">jupyter_cylc_config.py</span></code> is loaded only by the
+Cylc UI Server itself.</p>
+</div>
 <p>An example configuration might look like this:</p>
+<div class="literal-block-wrapper docutils container" id="id1">
+<div class="code-block-caption"><span class="caption-text">~/.cylc/uiserver/jupyter_config.py</span><a class="headerlink" href="#id1" title="Link to this code"></a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># scan for workflows every 10 seconds</span>
 <span class="n">c</span><span class="o">.</span><span class="n">CylcUIServer</span><span class="o">.</span><span class="n">scan_interval</span> <span class="o">=</span> <span class="mi">10</span>
 </pre></div>
 </div>
+</div>
 <p>The Cylc UI Server is a <a class="reference external" href="https://jupyter-server.readthedocs.io">Jupyter Server</a> extension. For generic configuration
 options see the Jupyter Servers documentation:
-<a class="reference external" href="https://jupyter-server.readthedocs.io/en/latest/other/full-config.html#other-full-config" title="(in Jupyter Server v2.22)"><span>Config file and command line options</span></a>.
-Cylc specific configurations are documented here.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p><code class="docutils literal notranslate"><span class="pre">c.CylcUIServer.site_authorization</span></code> should be defined in
+<a class="reference external" href="https://jupyter-server.readthedocs.io/en/latest/other/full-config.html#other-full-config" title="(in Jupyter Server v2.22)"><span>Config file and command line options</span></a>.</p>
+<dl class="simple">
+<dt>Cylc specific configurations are documented here:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">c.CylcUIServer.site_authorization</span></code> should be defined in
 <code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/jupyter_config.py</span></code>, or, alternatively, via
 the environment variable <code class="docutils literal notranslate"><span class="pre">CYLC_SITE_CONF_PATH</span></code>.</p>
-</div>
+</dd>
+</dl>
 <section id="cylc-review-service">
 <h2>Cylc Review Service<a class="headerlink" href="#cylc-review-service" title="Link to this heading"></a></h2>
 <p>Cylc hub can be configured to automatically serve the Cylc Review static
@@ -297,6 +313,12 @@ applied to all workflows.</p>
 <span class="p">}</span>
 </pre></div>
 </div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">c.CylcUIServer.site_authorization</span></code> should be defined in the
+site configuration (e.g
+<code class="docutils literal notranslate"><span class="pre">/etc/cylc/uiserver/jupyter_config.py</span></code>)</p>
+</div>
 </dd></dl>
 
 <dl class="py attribute">
@@ -389,7 +411,7 @@ applied to all workflows.</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 

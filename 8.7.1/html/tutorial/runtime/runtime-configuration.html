@@ -228,7 +228,7 @@ the correct <a class="reference internal" href="../../glossary.html#term-job-run
 by setting <code class="docutils literal notranslate"><span class="pre">submission</span> <span class="pre">retry</span> <span class="pre">delays</span></code> and/or <code class="docutils literal notranslate"><span class="pre">execution</span> <span class="pre">retry</span> <span class="pre">delays</span></code>
 to a list of <a class="reference internal" href="../../glossary.html#term-ISO8601-duration"><span class="xref std std-term">ISO8601 durations</span></a>.
 For example, setting <code class="docutils literal notranslate"><span class="pre">execution</span> <span class="pre">retry</span> <span class="pre">delays</span> <span class="pre">=</span> <span class="pre">PT10M</span></code>
-will cause the job to retry every 10 minutes on execution failure.</p>
+will cause the job to retry once after 10 minutes on execution failure.</p>
 <p>Use a multiplier to limit the number of retries:</p>
 <div class="highlight-cylc notranslate"><div class="highlight"><pre><span></span><span class="nt">[runtime]</span>
    <span class="nt">[[some-task]]</span>
@@ -521,7 +521,7 @@ i.e. the final cycle point.</p></li>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 

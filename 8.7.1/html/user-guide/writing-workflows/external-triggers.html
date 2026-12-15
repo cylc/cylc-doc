@@ -167,7 +167,7 @@ condition, until it returns success to satisfy dependent tasks.</p>
 <h3>Periodic Checking<a class="headerlink" href="#periodic-checking" title="Link to this heading"></a></h3>
 <p>Xtrigger calls commence when the first dependent task enters the
 <a class="reference internal" href="../../glossary.html#term-active-window"><span class="xref std std-term">active window</span></a>, repeating at configurable intervals until success
-is achieved. The default call interval is 10 seconds.</p>
+is achieved. The default call interval is 10 seconds unless specified.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The xtrigger prerequisites of future tasks that have yet to enter the
@@ -181,15 +181,21 @@ they depend on the same xtrigger, without calling the function again - see
 <a class="reference internal" href="../../reference/config/global.html#global.cylc[scheduler]process pool timeout" title="global.cylc[scheduler]process pool timeout"><code class="xref cylc cylc-conf docutils literal notranslate"><span class="pre">global.cylc[scheduler]process</span> <span class="pre">pool</span> <span class="pre">timeout</span></code></a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Each xtrigger call is made in a new Python subprocess. Consider increasing the
-call interval if you have many xtriggers, to reduce the associated system load.</p>
+<p>Each xtrigger call is made in a new Python subprocess. If you have many
+xtriggers consider increasing the call interval to reduce the associated
+system load. For example, to check every 5 minutes:</p>
+<div class="highlight-cylc notranslate"><div class="highlight"><pre><span></span><span class="nt">[scheduling]</span>
+   <span class="nt">[[xtriggers]]</span>
+      <span class="nv">x1 </span><span class="o">=</span><span class="s"> check_data(loc="/path/to/data/source"):PT5M</span>
+</pre></div>
+</div>
 </div>
 </section>
 <section id="declaring-xtriggers">
 <h3>Declaring Xtriggers<a class="headerlink" href="#declaring-xtriggers" title="Link to this heading"></a></h3>
 <p>Xtriggers are declared under <a class="reference internal" href="../../reference/config/workflow.html#flow.cylc[scheduling][xtriggers]" title="flow.cylc[scheduling][xtriggers]"><code class="xref cylc cylc-conf docutils literal notranslate"><span class="pre">flow.cylc[scheduling][xtriggers]</span></code></a>
 by associating a short <em>label</em> with a function name, arguments, and optional
-custom check interval.</p>
+custom call interval.</p>
 <p>The label must be prefixed by “&#64;” for use in the graph, and must comply with
 basic naming rules:</p>
 <dl class="py class">
@@ -1272,7 +1278,7 @@ polling fails after 10 tries at 10 second intervals:</p>
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 

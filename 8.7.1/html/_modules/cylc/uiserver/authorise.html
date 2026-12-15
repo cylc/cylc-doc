@@ -390,7 +390,7 @@
         <span class="n">allowed_operations</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items_to_check</span><span class="p">:</span>
             <span class="n">permission</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">owner_auth_conf</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
-            <span class="c1"># Specifiying empty list equates to removing of all permissions.</span>
+            <span class="c1"># Specifying empty list equates to removing of all permissions.</span>
             <span class="k">if</span> <span class="n">permission</span> <span class="o">==</span> <span class="p">[]:</span>
                 <span class="n">raise_auth_config_exception</span><span class="p">(</span><span class="s2">"user"</span><span class="p">)</span>
             <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">permission</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
@@ -752,7 +752,7 @@
         <span class="c1"># Broadcast is an ALL mutation</span>
         <span class="n">list_of_mutations</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"broadcast"</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="c1"># 'read' is used soley for authorization and is not a UISMutation</span>
+        <span class="c1"># 'read' is used solely for authorization and is not a UISMutation</span>
         <span class="n">list_of_mutations</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Authorization</span><span class="o">.</span><span class="n">READ_OPERATION</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">list_of_mutations</span>
 
@@ -780,7 +780,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 

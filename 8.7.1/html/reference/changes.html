@@ -70,6 +70,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Reference</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Changes</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#cylc-8-7">Cylc 8.7</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#view-long-log-files-in-the-gui">View Long Log Files In The GUI</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#cylc-7-compatibility-mode">Cylc 7 Compatibility Mode</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#reinstall-workflows-from-the-gui">Reinstall Workflows From The GUI</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#tasks-removed-by-reload-restart">Tasks Removed By Reload/Restart</a></li>
@@ -205,6 +206,37 @@ release.</p>
 </dd>
 </dl>
 </div>
+<section id="view-long-log-files-in-the-gui">
+<h3>View Long Log Files In The GUI<a class="headerlink" href="#view-long-log-files-in-the-gui" title="Link to this heading"></a></h3>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version cylc-uiserver: </span>1.11.0</p>
+</div>
+<p>Previously, the GUI log view only showed the first 5000 lines of a file
+and would truncate the rest.</p>
+<p>It now opens the <em>last</em> 5000 lines by default and follows it as new lines
+are written, so you can see the latest output however long the file is. If the
+file is longer than the line limit, a button at the top of the log lets you
+load the start of the file instead (matching the old behaviour), and a button at
+the bottom then lets you switch back to the end.</p>
+<p>The line limit can also now be changed with the
+“Maximum log lines” option on the GUI settings page.
+Larger values may impact performance.</p>
+<a class="reference internal image-reference" href="../_images/log-view-tail-mode.gif"><img alt="../_images/log-view-tail-mode.gif" class="align-center" src="../_images/log-view-tail-mode.gif" style="width: 100%;" />
+</a>
+<p>The same mode is available on the command line with
+<code class="docutils literal notranslate"><span class="pre">cylc</span> <span class="pre">cat-log</span> <span class="pre">--mode</span> <span class="pre">tail-end</span></code>
+(use <code class="docutils literal notranslate"><span class="pre">--tail-lines</span></code> to set the number of lines).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Sites that configure
+<a class="reference internal" href="config/global.html#global.cylc[platforms][&lt;platform name&gt;]out tailer" title="global.cylc[platforms][&lt;platform name&gt;]out tailer"><code class="xref cylc cylc-conf docutils literal notranslate"><span class="pre">global.cylc[platforms][&lt;platform</span> <span class="pre">name&gt;]out</span> <span class="pre">tailer</span></code></a> or
+<a class="reference internal" href="config/global.html#global.cylc[platforms][&lt;platform name&gt;]err tailer" title="global.cylc[platforms][&lt;platform name&gt;]err tailer"><code class="xref cylc cylc-conf docutils literal notranslate"><span class="pre">global.cylc[platforms][&lt;platform</span> <span class="pre">name&gt;]err</span> <span class="pre">tailer</span></code></a> commands
+(e.g. <code class="docutils literal notranslate"><span class="pre">qcat</span></code> for PBS) should add the new <code class="docutils literal notranslate"><span class="pre">%(lines)s</span></code> substitution to
+support this mode for running jobs, e.g.
+<code class="docutils literal notranslate"><span class="pre">qcat</span> <span class="pre">-f</span> <span class="pre">-o</span> <span class="pre">%(job_id)s</span> <span class="pre">-n</span> <span class="pre">%(lines)s</span></code>. As with <code class="docutils literal notranslate"><span class="pre">tail</span> <span class="pre">-n</span></code>, the command
+must accept either a number of lines or <code class="docutils literal notranslate"><span class="pre">+1</span></code> (the start of the file).</p>
+</div>
+</section>
 <section id="cylc-7-compatibility-mode">
 <h3>Cylc 7 Compatibility Mode<a class="headerlink" href="#cylc-7-compatibility-mode" title="Link to this heading"></a></h3>
 <p>The Cylc 7 compatibility mode (which allowed workflows to run under both Cylc 7
@@ -266,6 +298,12 @@ avoids conflicts with existing workflow design patterns.</p>
 (not just rose-stem suites). The Rose configuration remains supported and may
 be left in place for back-compatibility with rose-stem workflows running under
 Cylc 8.6.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The UM/LFRic <code class="docutils literal notranslate"><span class="pre">CYLC_SITE</span></code> code conventions are listed in the
+<a class="reference external" href="https://metoffice.github.io/simulation-systems/Development/rose_stem.html#site-specific-configuration">Simulation Systems</a>
+documentation.</p>
+</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The <a class="reference internal" href="config/global.html#global.cylc[template variables]" title="global.cylc[template variables]"><code class="xref cylc cylc-conf docutils literal notranslate"><span class="pre">global.cylc[template</span> <span class="pre">variables]</span></code></a> configuration was only added in
@@ -1243,7 +1281,7 @@ cylc<span class="w"> </span>vr<span class="w"> </span>--help
 
   <div role="contentinfo">
     <p>&#169; Copyright 2008-2026 NIWA &amp; British Crown (Met Office) &amp; Contributors.
-      <span class="lastupdated">Last updated on Nov 24, 2026.
+      <span class="lastupdated">Last updated on Dec 15, 2026.
       </span></p>
   </div>
 
