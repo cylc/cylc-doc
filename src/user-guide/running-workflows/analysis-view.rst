@@ -3,10 +3,14 @@
 Analysing Job Performance
 =========================
 
-.. versionadded:: 8.7.0
+.. versionadded:: cylc-ui 1.6.0
 
-   Max RSS and CPU time metrics, and the Cylc job profiler which records
-   them.
+   The Analysis View.
+
+.. versionchanged:: cylc-flow 8.7.0, cylc-uiserver 1.12.0
+
+   Added the Max RSS and CPU time metrics, and the Cylc job profiler which
+   records them.
 
 The Cylc GUI includes an **Analysis View** which presents statistics about
 the :term:`jobs <job>` that have been run by a workflow. It can be used to
@@ -70,8 +74,10 @@ amount of physical memory used by the job at any one time.
 
    Max RSS is a *per-job* value. The statistics shown in the Analysis View
    (minimum, quartiles, mean and maximum) are calculated across the Max RSS
-   values of all of a task's jobs. For example, the "Min" value is
-   the smallest Max RSS recorded by any of its jobs.
+   values of a task's succeeded jobs at *all cycle points*. For example, the
+   "Min" value for task ``foo`` is the smallest Max RSS recorded by any
+   succeeded job of ``1/foo``, ``2/foo``, ``3/foo``, etc. Failed jobs (e.g.
+   ones which were later retried) are not included.
 
 In Cylc, Max RSS is measured by the
 :ref:`Cylc job profiler <user-guide.analysis-view.profiler>` as follows:
@@ -134,89 +140,6 @@ largest value read.
    for short spikes between samples and for the non-anonymous memory
    described in the notes below.
 
-Both fields report the amount of *anonymous* memory which is resident in RAM
-and charged to the cgroup, including any child cgroups beneath it
-(``total_rss`` is the hierarchical version of the v1 ``rss`` field, and
-also includes the swap cache; the v2
-``anon`` field is hierarchical by default). Anonymous memory is memory which
-is not backed by a file, i.e. memory a program obtains for its own data.
-
-**Included** in Max RSS:
-
-* The heap, i.e. memory obtained with ``malloc``/``new``/``allocate``,
-  ``brk``/``sbrk`` or private ``mmap(MAP_ANONYMOUS)`` calls. This includes
-  arrays, data structures and any I/O buffers which a program allocates
-  *within its own memory* (e.g. the buffers used by C ``stdio``, Fortran
-  I/O libraries or Python file objects).
-* The stacks of all processes and threads.
-* Private, modified (copy-on-write) pages of memory-mapped files and of
-  shared libraries, which become anonymous once written to.
-* Transparent huge pages backing anonymous memory (the ``anon_thp`` field
-  is a subset of ``anon``).
-* Memory which has been freed by the program but not returned to the
-  operating system (e.g. retained by the ``malloc`` implementation for
-  reuse).
-* The memory of the Cylc job profiler itself and of the job script's shell,
-  since these run within the job's cgroup. This is usually small compared
-  with the job itself, unless the job uses very little
-  memory.
-
-**Not included** in Max RSS:
-
-* **Kernel I/O buffers and the page cache** (the ``file`` field in v2, or
-  ``total_cache`` in v1). When a job reads or writes files, the kernel
-  keeps copies of the data in memory to speed up later access, and holds
-  written data in memory until it is flushed to disk (the ``file_dirty``
-  and ``file_writeback`` fields). This memory is charged to the job's
-  cgroup but is *not* counted in Max RSS. A job which reads or writes large
-  files may therefore show a much higher memory usage in tools such as
-  ``free`` or in the cgroup's ``memory.current`` file than its Max RSS.
-* **Memory-mapped files** (``file_mapped``), including the code of the
-  executable and shared libraries, and input files accessed with ``mmap``,
-  except for pages which have been modified privately (see above).
-* **Shared memory** (``shmem``), i.e. files in ``tmpfs`` filesystems such as
-  ``/dev/shm``, System V and POSIX shared memory segments and shared
-  anonymous mappings (``mmap(MAP_SHARED | MAP_ANONYMOUS)``). Note that MPI
-  libraries commonly use shared memory for communication between processes
-  on the same node.
-* **Kernel memory** used on behalf of the job, such as kernel stacks
-  (``kernel_stack``), page tables (``pagetables``), slab caches
-  (``slab``, e.g. the inode and directory entry caches) and network socket
-  buffers (``sock``).
-* **Swapped-out memory** (``swap`` / ``zswap``), since by definition this is
-  no longer resident in RAM.
-* Memory which has been allocated (reserved) but never written to. Linux
-  only assigns physical memory to a page when it is first used, so a large
-  ``malloc`` or ``allocate`` call does not increase RSS until the memory is
-  touched.
-* Pages from ``hugetlbfs`` (explicitly reserved huge pages), which are
-  accounted separately from ``anon``.
-
-.. note::
-
-   Because of the above, Max RSS as reported by Cylc may differ from that
-   reported by other tools:
-
-   * Tools such as ``ps``, ``top`` and ``/usr/bin/time`` (and the
-     ``ru_maxrss`` value from ``getrusage``) report the RSS of a *single*
-     process, and include resident file-backed and shared memory
-     (``RssFile`` and ``RssShmem`` in ``/proc/<pid>/status``). They may
-     report a higher value than Cylc for a single process, but a lower value
-     for a job made up of many processes.
-   * Job runner accounting (e.g. Slurm's ``sacct``) may use a different
-     method of measuring memory and a different sampling interval.
-
-.. note::
-
-   A job runner's memory limit (``memory.max``) is enforced against the
-   cgroup's *total* memory usage (``memory.current``), which includes
-   the page cache, shared memory and kernel memory as well as anonymous
-   memory. The kernel will normally reclaim clean page cache before killing
-   a job, but memory such as ``tmpfs`` files and shared memory segments
-   cannot be reclaimed in the same way. A job may therefore run out of
-   memory even though its Max RSS is below its memory limit, for example if
-   it writes large files to ``/dev/shm``.
-
 .. note::
 
    If a job is killed by the OOM killer, its Max RSS may be *lower* than the
@@ -275,15 +198,15 @@ Displays
 The Analysis View offers three displays:
 
 Table
-   Shows summary statistics for each task: the mean, minimum, lower quartile
-   (Q1), median, upper quartile (Q3) and maximum value of the selected metric
-   across all of the task's jobs (plus the standard deviation for the
-   timing metrics). If each task has only run once, a single value is shown
-   instead.
+   Shows summary statistics for each task name: the mean, minimum, lower
+   quartile (Q1), median, upper quartile (Q3) and maximum value of the
+   selected metric across the task's succeeded jobs at all cycle points
+   (plus the standard deviation for the timing metrics). If each task has
+   only one succeeded job, a single value is shown instead.
 
 Box plot
-   Shows the distribution of the selected metric for each task as a
-   box-and-whisker plot.
+   Shows the distribution of the selected metric for each task name (across
+   all cycle points) as a box-and-whisker plot.
 
 Time series
    Plots the selected metric for each job against :term:`cycle point`,
