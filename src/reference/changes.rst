@@ -38,7 +38,7 @@ total times:
 * CPU time - the total processor time consumed by the job, summed across all
   of its processes and CPU cores.
 
-The profiler can be configured, or disabled, per platform in
+The profiler can be configured per platform in
 :cylc:conf:`global.cylc[platforms][<platform name>][profiler]`.
 
 .. seealso::
