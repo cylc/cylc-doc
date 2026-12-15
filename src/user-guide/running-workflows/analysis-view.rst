@@ -52,7 +52,7 @@ CPU time
    See :ref:`below <user-guide.analysis-view.cpu-time>` for an exact
    definition.
 
-The Max RSS and CPU time metrics are only available for jobs which were run
+The Max RSS and CPU time metrics are only available for jobs run on platforms
 with the :ref:`Cylc job profiler <user-guide.analysis-view.profiler>`
 active.
 
