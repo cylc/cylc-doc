@@ -1,4 +1,7 @@
 GUI
+GiB
+KiB
+MiB
 Popen
 app
 apps
@@ -76,6 +79,7 @@ inline
 inlined
 inlines
 inlining
+inode
 int
 integrations
 intercycle
@@ -143,6 +147,7 @@ prepackaged
 prepend
 prepended
 preprocessing
+preprocessor
 preset
 proc
 profiler
@@ -150,6 +155,8 @@ programmatically
 proleptic
 py
 pythonically
+quartile
+quartiles
 queueing
 qux
 randint
