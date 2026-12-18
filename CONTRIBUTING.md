@@ -59,6 +59,7 @@ requests_).
  - Mark Dawson
  - James Frost
  - Samuel Denton
+ - Christopher Bennett
 <!-- end-shortlog -->
 
 (All contributors are identifiable with email addresses in the git version

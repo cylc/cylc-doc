@@ -42,9 +42,14 @@ Some institutions set a
 site(s).
 
 The purpose of this variable is to make inter-site portability easier by
-providing a mechanism for workflows to detect which site they are being run at.
+providing an easy mechanism for workflows to detect which site they are being
+run at.
 
 This may be used to load site-specific include files (see next section).
+
+The UM/LFRic ``CYLC_SITE`` code conventions are listed in the
+`Simulation Systems <https://metoffice.github.io/simulation-systems/Development/rose_stem.html#site-specific-configuration>`_
+documentation.
 
 
 Site Include-Files
@@ -179,7 +184,7 @@ mess) and it exposes all site configuration to all users:
            platform = niwa_loadleveler_platform
            [[[directives]]]
                # NIWA Loadleveler directives...
-   {% elif CYLC_SITE == 'meto' %}
+   {% elif CYLC_SITE == 'metoffice' %}
            platform = metoffice_pbs_platform
            [[[directives]]]
                # Met Office PBS directives...

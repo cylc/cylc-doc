@@ -16,7 +16,7 @@ Cylc 8.7
    :cylc-flow: `8.7 <https://github.com/cylc/cylc-flow/blob/8.7.x/CHANGES.md>`__
    :cylc-ui: `2.x <https://github.com/cylc/cylc-ui/blob/master/CHANGES.md>`__
    :cylc-uiserver: `1.10 <https://github.com/cylc/cylc-uiserver/blob/1.10.x/CHANGES.md>`__
-   :cylc-rose: `1.8 <https://github.com/cylc/cylc-rose/blob/1.8.x/CHANGES.md>`__
+   :cylc-rose: `1.9 <https://github.com/cylc/cylc-rose/blob/1.9.x/CHANGES.md>`__
    :rose: `2.8 <https://github.com/metomi/rose/blob/2.8.x/CHANGES.md>`__
 
 Max RSS and CPU Time in the Analysis View
@@ -45,6 +45,43 @@ The profiler can be configured per platform in
 
    * :ref:`user-guide.analysis-view`
    * :ref:`ProfilingConfigurations`
+
+
+View Long Log Files In The GUI
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. versionadded:: cylc-uiserver 1.11.0
+
+Previously, the GUI log view only showed the first 5000 lines of a file
+and would truncate the rest.
+
+It now opens the *last* 5000 lines by default and follows it as new lines
+are written, so you can see the latest output however long the file is. If the
+file is longer than the line limit, a button at the top of the log lets you
+load the start of the file instead (matching the old behaviour), and a button at
+the bottom then lets you switch back to the end.
+
+The line limit can also now be changed with the
+"Maximum log lines" option on the GUI settings page.
+Larger values may impact performance.
+
+.. image:: ../reference/changes/log-view-tail-mode.gif
+   :width: 100%
+   :align: center
+
+The same mode is available on the command line with
+``cylc cat-log --mode tail-end``
+(use ``--tail-lines`` to set the number of lines).
+
+.. note::
+
+   Sites that configure
+   :cylc:conf:`global.cylc[platforms][<platform name>]out tailer` or
+   :cylc:conf:`global.cylc[platforms][<platform name>]err tailer` commands
+   (e.g. ``qcat`` for PBS) should add the new ``%(lines)s`` substitution to
+   support this mode for running jobs, e.g.
+   ``qcat -f -o %(job_id)s -n %(lines)s``. As with ``tail -n``, the command
+   must accept either a number of lines or ``+1`` (the start of the file).
 
 
 Cylc 7 Compatibility Mode
@@ -134,6 +171,12 @@ The Cylc configuration is more generic as it can be used in all workflows
 be left in place for back-compatibility with rose-stem workflows running under
 Cylc 8.6.
 
+.. note::
+
+   The UM/LFRic ``CYLC_SITE`` code conventions are listed in the
+   `Simulation Systems <https://metoffice.github.io/simulation-systems/Development/rose_stem.html#site-specific-configuration>`_
+   documentation.
+
 .. warning::
 
    The `global.cylc[template variables]` configuration was only added in
@@ -171,6 +214,42 @@ Cylc is currently working on; past and future tasks pulled into the view for
 context are dimmed.
 
 See :ref:`n-window.dimming` for more information.
+
+
+Configurable Default Workflow and Run Names
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. _rose-suite.conf: https://metomi.github.io/rose/doc/html/api/configuration/suite.html
+.. _rose-suite.conf[install]: https://metomi.github.io/rose/doc/html/api/configuration/suite.html#rose:conf:rose-suite.conf[install]
+
+.. versionadded:: cylc-rose 1.9.0
+
+Workflows that use `rose-suite.conf`_ files can now define default
+workflow and run names to be used by ``cylc install``:
+
+.. code-block:: ini
+
+   [install]
+   workflow-name=my-default-workflow-name
+   run-name=my-default-run-name
+
+Subshells can be used in these configurations to make the values dynamic.
+
+For example, this configuration will use the Git commit hash as the default
+workflow run name (useful for test workflows):
+
+.. code-block:: ini
+
+   [install]
+   run-name=$(git rev-parse --verify HEAD)
+
+For more information, see the Rose documentation for the
+`rose-suite.conf[install]`_ configurations.
+
+.. note::
+
+   The :ref:`Cylc Rose` plugin must be installed to enable
+   `rose-suite.conf`_ support.
 
 
 Cylc 8.6
@@ -1012,7 +1091,7 @@ Upgrade To The Latest Jupyter Releases
 The Cylc UI Server has been updated to work with the latest releases of
 `Jupyter Server`_ and `Jupyter Hub`_.
 
-If you are utilising Cylc's multi-user functionality then your configuration
+If you are utilizing Cylc's multi-user functionality then your configuration
 will require some changes to work with these releases.
 
 See :ref:`cylc.uiserver.multi-user` for more details
@@ -1078,7 +1157,7 @@ Graph View
 
 .. versionadded:: cylc-uiserver 1.2.0
 
-The web UI now has a graph view which displays a visualisation of a workflow's graph:
+The web UI now has a graph view which displays a visualization of a workflow's graph:
 
 .. image:: changes/cylc-graph.gif
    :width: 80%

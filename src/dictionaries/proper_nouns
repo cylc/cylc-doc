@@ -19,7 +19,7 @@ Hoverwork
 IDL
 Isodatetime
 Jinja
-jupyter
+LFRic
 Micromamba
 Moab
 Nano
@@ -30,6 +30,7 @@ Pyro
 Slurm
 Trac
 Tui
+UM
 Vuex
 ana
 conda
@@ -37,6 +38,7 @@ coreutils
 cylc
 isodatetime
 jinja
+jupyter
 libmamba
 loadleveler
 lsf
