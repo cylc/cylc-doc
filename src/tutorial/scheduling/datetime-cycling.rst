@@ -485,7 +485,7 @@ Putting It All Together
 
    #. **Write The Graph.**
 
-      With the help of the the information above add the tasks and dependencies to
+      With the help of the information above add the tasks and dependencies
       to implement the weather-forecasting workflow.
 
       You will need to consider the intercycle dependencies between tasks as well.
