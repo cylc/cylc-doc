@@ -59,5 +59,8 @@
     ],
     "nightly_8.8": [
         "html"
+    ],
+    "nightly_8.7-analysis": [
+        "html"
     ]
 }
